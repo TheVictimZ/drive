@@ -1,0 +1,73 @@
+CREATE TABLE users (
+id INT AUTO_INCREMENT PRIMARY KEY,
+username VARCHAR(50) UNIQUE NOT NULL,
+email VARCHAR(255) UNIQUE NOT NULL,
+password_hash VARCHAR(255) NOT NULL,
+display_name VARCHAR(100),
+avatar_url VARCHAR(255),
+bio TEXT,
+theme JSON DEFAULT NULL,
+background_url VARCHAR(255),
+is_active TINYINT(1) DEFAULT 1,
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE friend_requests (
+id INT AUTO_INCREMENT PRIMARY KEY,
+sender_id INT NOT NULL,
+receiver_id INT NOT NULL,
+status ENUM('pending','accepted','declined') DEFAULT 'pending',
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE friendships (
+id INT AUTO_INCREMENT PRIMARY KEY,
+user_a INT NOT NULL,
+user_b INT NOT NULL,
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE `groups` (
+id INT AUTO_INCREMENT PRIMARY KEY,
+name VARCHAR(150),
+owner_id INT,
+avatar_url VARCHAR(255),
+metadata JSON,
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE group_members (
+id INT AUTO_INCREMENT PRIMARY KEY,
+group_id INT NOT NULL,
+user_id INT NOT NULL,
+role ENUM('member','admin','owner') DEFAULT 'member',
+joined_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE messages (
+id BIGINT AUTO_INCREMENT PRIMARY KEY,
+conversation_type ENUM('private','group') NOT NULL,
+conversation_id VARCHAR(255) NOT NULL,
+sender_id INT NOT NULL,
+content TEXT,
+attachments JSON,
+status ENUM('sent','delivered','read') DEFAULT 'sent',
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE password_resets (
+id INT AUTO_INCREMENT PRIMARY KEY,
+user_id INT NOT NULL,
+token VARCHAR(255) NOT NULL,
+expires_at DATETIME NOT NULL,
+used TINYINT(1) DEFAULT 0,
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE blocks (
+id INT AUTO_INCREMENT PRIMARY KEY,
+blocker_id INT NOT NULL,
+blocked_id INT NOT NULL,
+created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
